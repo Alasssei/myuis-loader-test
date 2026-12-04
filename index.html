@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест загрузчика</title>
+<style>
+  body { font: 16px/1.5 -apple-system, sans-serif; margin: 16px; max-width: 560px; }
+  code, textarea { font-size: 13px; }
+  textarea { width: 100%; height: 130px; }
+  button { padding: 10px 14px; font-size: 16px; }
+</style>
+</head>
+<body>
+<h2>Тест загрузчика</h2>
+<ol>
+  <li>Нажми «Скопировать код закладки».</li>
+  <li>В Safari добавь любую страницу в закладки, затем открой «Закладки → Изменить» и в поле адреса вставь скопированный код.</li>
+  <li>Открой <b>cloud.uislab.com</b>, затем открой закладку.</li>
+  <li>Зелёная плашка «Загружено» — работает. Окно «Не загрузилось» — сайт или браузер заблокировал.</li>
+</ol>
+<textarea id="code" readonly></textarea>
+<p><button id="copy">Скопировать код закладки</button> <span id="ok"></span></p>
+<script>
+  var base = location.href.replace(/[^\/]*$/, '');
+  var code = "javascript:(function(){var s=document.createElement('script');" +
+    "s.src='" + base + "hello.js?'+Date.now();" +
+    "s.onerror=function(){alert('Не загрузилось')};document.head.appendChild(s)})();";
+  document.getElementById('code').value = code;
+  document.getElementById('copy').onclick = function () {
+    var t = document.getElementById('code');
+    t.select();
+    try { navigator.clipboard.writeText(code); } catch (e) { document.execCommand('copy'); }
+    document.getElementById('ok').textContent = 'Скопировано';
+  };
+</script>
+</body>
+</html>
